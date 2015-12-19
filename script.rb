@@ -62,7 +62,10 @@ implementations_text.each do |line|
     if line.split(//).uniq == ['-']
       mode = 'prelist'
     else
-      implementation_name = line.gsub('OpenAL (native), Mac OS X', 'OSX').gsub('OpenAL Soft', 'Soft')
+      implementation_name = line
+        .gsub('OpenAL (native), Mac OS X', 'OSX')
+        .gsub('OpenAL Soft', 'Soft')
+        .gsub(/(\d+\.\d+)\.\d+/, '\1')
     end
   elsif mode == 'prelist'
     mode = 'list'
