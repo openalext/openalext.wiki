@@ -93,7 +93,7 @@ end
 home += "</tr>\n"
 modern_extensions.each do |extension|
   home += '<tr>' + "\n"
-  home += '<th><a href="../wiki/' + extension + '">' + extension + '</th>' + "\n"
+  home += '<td><b><a href="../wiki/' + extension + '">' + extension + '</b></td>' + "\n"
   implementation_names.each do |implementation|
     home += '<td>'
     home += (implementations[implementation].include? extension) ? '✅' : '❌'
