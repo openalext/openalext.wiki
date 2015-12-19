@@ -58,6 +58,7 @@ implementation_extensions = []
 
 implementations_text = open('../openalext/README.md').read.split("\n")
 implementation_name = nil
+implementation_names = []
 mode = nil
 implementations_text.each do |line|
   if mode == nil
@@ -65,9 +66,9 @@ implementations_text.each do |line|
       mode = 'prelist'
     else
       implementation_name = line
-      .gsub('OpenAL (native), Mac OS X', 'OSX')
-      .gsub('OpenAL Soft', 'Soft')
-      .gsub(/(\d+\.\d+)\.\d+/, '\1')
+        .gsub('OpenAL (native), Mac OS X', 'OSX')
+        .gsub('OpenAL Soft', 'Soft')
+        .gsub(/(\d+\.\d+)\.\d+/, '\1')
     end
   elsif mode == 'prelist'
     mode = 'list'
@@ -75,6 +76,7 @@ implementations_text.each do |line|
     if line.strip.length == 0
       mode = nil
     else
+      implementation_names << implementation_name
       implementations[implementation_name] ||= []
       implementations[implementation_name] << line.strip
       implementation_extensions << line.strip
@@ -83,8 +85,6 @@ implementations_text.each do |line|
 end
 
 implementation_extensions = implementation_extensions.uniq.sort
-
-implementation_names = implementations.keys.sort
 
 modern_extensions = implementation_extensions.sort
 legacy_extensions = (extensions - implementation_extensions).sort
