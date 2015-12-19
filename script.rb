@@ -78,12 +78,11 @@ implementations_text.each do |line|
 end
 
 implementation_extensions = implementation_extensions.uniq.sort
-extensions |= implementation_extensions
 
 implementation_names = implementations.keys.sort
 
-modern_extensions = (extensions & implementation_extensions).sort
-legacy_extensions = (extensions - modern_extensions).sort
+modern_extensions = implementation_extensions.sort
+legacy_extensions = (extensions - implementation_extensions).sort
 
 home += "## Modern extensions\n\n"
 home += "<table><tr><td></td>\n"
@@ -93,7 +92,13 @@ end
 home += "</tr>\n"
 modern_extensions.each do |extension|
   home += '<tr>' + "\n"
-  home += '<td><b><a href="../wiki/' + extension + '">' + extension + '</b></td>' + "\n"
+  home += '<td>'
+  if extensions.map(&:downcase).include? extension.downcase
+    home += '<b><a href="../wiki/' + extension + '">' + extension + '</b>'
+  else
+    home += extension
+  end
+  home += '</td>' + "\n"
   implementation_names.each do |implementation|
     home += '<td>'
     home += (implementations[implementation].include? extension) ? '✅' : '❌'
