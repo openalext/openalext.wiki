@@ -76,7 +76,7 @@ implementations_text.each do |line|
     if line.strip.length == 0
       mode = nil
     else
-      implementation_names << implementation_name
+      implementation_names << implementation_name unless implementation_names.include? implementation_name
       implementations[implementation_name] ||= []
       implementations[implementation_name] << line.strip
       implementation_extensions << line.strip
