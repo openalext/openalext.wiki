@@ -67,6 +67,7 @@ implementations_text.each do |line|
     else
       implementation_name = line
         .gsub('OpenAL (native), Mac OS X', 'OSX')
+        .gsub('OpenAL (native), iOS', 'iOS')
         .gsub('OpenAL Soft', 'Soft')
         .gsub(/(\d+\.\d+)\.\d+/, '\1')
     end
