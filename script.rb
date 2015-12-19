@@ -12,35 +12,37 @@ extensions.each do |extension|
 
   if text['Contributors'] and text['Contact'] and text['Contact']
     text = text.gsub(/^([A-Z])/, '### \1')
-  end
 
-  lines = text.split("\n")
-  pre = false
-  text = ''
-  lines.each do |line|
-    if pre and line.strip.length == 0
-      text += "\n"
-    else
-      new_pre = line.start_with? '    '
+    lines = text.split("\n")
+    pre = false
+    text = ''
+    lines.each do |line|
+      if pre and line.strip.length == 0
+        text += "\n"
+      else
+        new_pre = line.start_with? '    '
 
-      if !pre and new_pre
-        text += "<pre>\n"
-      elsif !new_pre and pre
-        extra_nl = text.end_with? "\n"
+        if !pre and new_pre
+          text += "<pre>\n"
+        elsif !new_pre and pre
+          extra_nl = text.end_with? "\n"
 
-        text = text[0..-2] if extra_nl
-        text += "</pre>\n"
-        text += "\n" if extra_nl
+          text = text[0..-2] if extra_nl
+          text += "</pre>\n"
+          text += "\n" if extra_nl
+        end
+
+        text += line.gsub('<', '&lt;').gsub('>', '&gt;') + "\n"
+        pre = new_pre
       end
-
-      text += line.gsub('<', '&lt;').gsub('>', '&gt;') + "\n"
-      pre = new_pre
     end
-  end
-  text += "</pre>" if pre
+    text += "</pre>" if pre
 
-  (extensions - [extension]).each do |sub_extension|
-    text = text.gsub(/(#{sub_extension})/i, '<a href="../wiki/\1">\1</a>')
+    (extensions - [extension]).each do |sub_extension|
+      text = text.gsub(/(#{sub_extension})/i, '<a href="../wiki/\1">\1</a>')
+    end
+  else
+    text = text.gsub(/^/, '    ')
   end
 
   file = File.open(new_filename, 'w')
@@ -63,9 +65,9 @@ implementations_text.each do |line|
       mode = 'prelist'
     else
       implementation_name = line
-        .gsub('OpenAL (native), Mac OS X', 'OSX')
-        .gsub('OpenAL Soft', 'Soft')
-        .gsub(/(\d+\.\d+)\.\d+/, '\1')
+      .gsub('OpenAL (native), Mac OS X', 'OSX')
+      .gsub('OpenAL Soft', 'Soft')
+      .gsub(/(\d+\.\d+)\.\d+/, '\1')
     end
   elsif mode == 'prelist'
     mode = 'list'
