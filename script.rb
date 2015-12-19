@@ -104,6 +104,6 @@ end
 home += '</table>' + "\n"
 home += "## Legacy extensions\n\n"
 legacy_extensions.each do |extension|
-  home += "- #{extension}\n"
+  home += "- [[#{extension}]]\n"
 end
 File.open('Home.md', 'w') do |file| file << home end
